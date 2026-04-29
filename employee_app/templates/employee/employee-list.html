@@ -1,0 +1,41 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+  <div class="container">
+    <h1>Employee List</h1>
+    <a href="{% url 'add_employee' %}" class="btn">Add Employee</a>
+
+    <div class="card">
+            <h2>Table View</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for employee in employee_data %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{employee.name}}</td>
+                        <td>{{employee.designation}}</td>
+                        <td>{{employee.department.name}}</td>
+                        <td>
+                            <a href="{% url 'edit_employee' employee.id %}">Edit</a>
+                            <a href="{% url 'delete_employee' employee.id %}">Delete</a>
+                        </td>
+                    </tr>
+                        
+                    {% endfor %}
+                        
+                   
+                </tbody>
+            </table>
+        </div>
+  </div>
+{% endblock %}

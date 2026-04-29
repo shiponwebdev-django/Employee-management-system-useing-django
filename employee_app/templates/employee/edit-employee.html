@@ -1,0 +1,43 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+  <div class="container">
+    <div class="card">
+      <h2>Update Employee</h2>
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="name" value="{{employee_data.name}}" placeholder="Enter name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Designation</label>
+          <input type="text" id="designation" value="{{employee_data.designation}}" name="designation" required />
+        </div>
+
+         <div class="form-group">
+          <label for="email">Department</label>
+          <select name="department" id="">
+            <option value="">---Select Department--</option>
+            
+            {% for i in dept_data %}
+            <option value="{{i.id}}" {% if i.id == employee_data.department.id %}selected{% endif %}>{{i.name}}</option>
+            {% endfor %}
+            
+            
+                
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Image</label>
+          <input type="file" name="image"  />
+        </div>
+
+
+        <button type="submit" class="btn btn-primary">Update</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
